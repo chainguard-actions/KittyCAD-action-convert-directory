@@ -3,6 +3,7 @@ description: Convert all 3D files in a given directory to your desired output
 branding:
   icon: box
   color: gray-dark
+
 inputs:
   kittycad-token:
     required: true
@@ -16,6 +17,7 @@ inputs:
   conversion-type:
     required: true
     description: 'options are dae, fbx, fbxb, obj, step and stl'
+
 runs:
   using: 'composite'
   steps:
@@ -41,7 +43,9 @@ runs:
       id: convert-files
       run: |
         mkdir -p "$INPUT_OUTPUT_DIRECTORY"
+        echo "converting:"
         while IFS= read -r -d '' FILE; do
+            echo "$FILE"
             BASENAME=$(basename "$FILE")
             RESULT=$(kittycad file convert "$FILE" "$INPUT_OUTPUT_DIRECTORY/${BASENAME%.*}.$INPUT_CONVERSION_TYPE")
             echo "$RESULT"
